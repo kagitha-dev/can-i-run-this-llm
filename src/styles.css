@@ -1,0 +1,78 @@
+/* Paper & ink: the kagitha.com look, standalone. The calculator's own styles are in components/llm-fit.css. */
+:root {
+  --paper: #f2efe6;
+  --sheet: #fbfaf6;
+  --ink: #141310;
+  --muted: #4a473f;
+  --rule: #d9d4c7;
+  --vermilion: #e0432b;
+  --vermilion-ink: #b8321c;
+  --yellow: #f4c430;
+  --chip: #e7e1d3;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --gutter: clamp(16px, 3vw, 40px);
+  --max: 1360px;
+  --border: 1.5px solid var(--ink);
+  --shadow-sheet: 0 1px 0 var(--rule), 0 26px 50px -30px rgba(20, 19, 16, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: radial-gradient(rgba(20, 19, 16, 0.08) 1px, transparent 1.4px);
+  background-size: 12px 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.4;
+}
+a { color: var(--ink); text-decoration-color: var(--vermilion); text-underline-offset: 3px; }
+a:hover { color: var(--vermilion-ink); }
+.mono { font-family: var(--font-mono); }
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+.label { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: 0.85em; background: var(--chip); padding: 1px 6px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: var(--border); border-radius: 999px; background: var(--sheet); font-weight: 600; }
+.btn.sm { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.btn:hover { background: var(--yellow); }
+
+/* header and footer */
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+.brand span { color: var(--vermilion); }
+.gh { font-size: 13px; }
+.foot { padding-block: 40px 60px; border-top: var(--border); margin-top: 72px; font-family: var(--font-serif); font-size: 17px; }
+
+/* hero */
+.hero { padding-block: 24px 32px; display: grid; gap: 18px; }
+.hero h1 { margin: 0; font-weight: 800; font-size: clamp(48px, 8vw, 110px); line-height: 0.9; letter-spacing: -0.05em; }
+.hero .dot { color: var(--vermilion); }
+.hero .lede { margin: 0; max-width: 860px; font-family: var(--font-serif); font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; }
+.tool { padding-bottom: 72px; }
+
+/* guide */
+.band { background: var(--sheet); border-block: var(--border); padding-block: 64px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.prose { font-family: var(--font-serif); font-size: 19px; line-height: 1.6; min-width: 0; }
+.prose h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; margin: 10px 0 16px; }
+.prose ol, .prose ul { padding-left: 22px; }
+.prose li { margin-bottom: 10px; }
+.prose pre { background: var(--ink); color: var(--paper); padding: 16px 18px; border-radius: 12px; font-size: 13px; line-height: 1.55; overflow-x: auto; }
+
+/* model table */
+.sizes { padding-block: 64px 0; display: grid; gap: 16px; }
+.sizes h2 { margin: 0; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(26px, 2.6vw, 36px); }
+.sizes .note { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.55; max-width: 80ch; }
+.tbl { overflow-x: auto; border: var(--border); border-radius: 14px; background: var(--sheet); }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tbl th, .tbl td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.tbl thead th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--paper); }
+.tbl tbody tr:last-child > * { border-bottom: 0; }
+.tbl td.mono { font-size: 14px; }
